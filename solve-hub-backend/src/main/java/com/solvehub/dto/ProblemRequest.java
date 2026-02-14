@@ -1,0 +1,49 @@
+package com.solvehub.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class ProblemRequest {
+    @NotBlank(message = "Title is required")
+    private String title;
+    
+    @NotBlank(message = "Description is required")
+    private String description;
+    
+    @NotBlank(message = "Category is required")
+    private String category;
+    
+    @Positive(message = "Budget must be positive")
+    private BigDecimal budget;
+    
+    private LocalDateTime deadline;
+    
+    public ProblemRequest() {}
+    
+    public ProblemRequest(String title, String description, String category, BigDecimal budget, LocalDateTime deadline) {
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.budget = budget;
+        this.deadline = deadline;
+    }
+    
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    
+    public BigDecimal getBudget() { return budget; }
+    public void setBudget(BigDecimal budget) { this.budget = budget; }
+    
+    public LocalDateTime getDeadline() { return deadline; }
+    public void setDeadline(LocalDateTime deadline) { this.deadline = deadline; }
+}
